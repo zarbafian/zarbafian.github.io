@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
+set -eu
 
-rm -rf docs/*
-cp index.html docs/
-cp favicon.svg favicon.ico apple-touch-icon.png docs/
-cp -r photos/ docs/
-cp CNAME docs/
+cd "$(dirname "$0")"
+mkdir -p docs
+cp index.html favicon.svg favicon.ico apple-touch-icon.png CNAME docs/
+cp -R assets photos docs/

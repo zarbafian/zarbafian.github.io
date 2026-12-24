@@ -1,1001 +1,369 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pouriya Zarbafian</title>
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pouriya Zarbafian — Engineer &amp; Researcher</title>
+    <meta name="description" content="Projects, publications and photography by Pouriya Zarbafian, a protocol engineer and distributed systems researcher in Sydney.">
+    <meta name="theme-color" content="#08090d">
+    <meta property="og:title" content="Pouriya Zarbafian — Engineer &amp; Researcher">
+    <meta property="og:image" content="https://zarbafian.com/photos/portrait.webp">
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
-    <script data-goatcounter="https://pouriya.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Courier New', monospace;
-            background: #f5f1e8;
-            color: #2a2a2a;
-            line-height: 1.6;
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-
-        body.dark-mode {
-            background: #1a1a1a;
-            color: #e8e8e8;
-        }
-
-        /* Vintage paper texture */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, .02) 2px, rgba(0, 0, 0, .02) 4px),
-                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, .02) 2px, rgba(0, 0, 0, .02) 4px);
-            pointer-events: none;
-            z-index: 1;
-            transition: background 0.3s ease;
-        }
-
-        body.dark-mode::before {
-            background:
-                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, .03) 2px, rgba(255, 255, 255, .03) 4px),
-                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255, 255, 255, .03) 2px, rgba(255, 255, 255, .03) 4px);
-        }
-
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 60px;
-            padding-bottom: 30px;
-            border-bottom: 3px solid #2a2a2a;
-            transition: border-color 0.3s ease;
-        }
-
-        body.dark-mode header {
-            border-bottom-color: #e8e8e8;
-        }
-
-        .dark-mode-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 100;
-            background: none;
-            border: 2px solid #2a2a2a;
-            padding: 10px 16px;
-            font-size: 1.2em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
-        }
-
-        body.dark-mode .dark-mode-toggle {
-            border-color: #e8e8e8;
-            background: #1a1a1a;
-            box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        .dark-mode-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2);
-        }
-
-        body.dark-mode .dark-mode-toggle:hover {
-            box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        h1 {
-            font-size: 3.5em;
-            font-weight: bold;
-            letter-spacing: 0.1em;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .subtitle {
-            font-size: 1.1em;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            opacity: 0.7;
-        }
-
-        nav {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin: 40px 0;
-            flex-wrap: wrap;
-        }
-
-        nav button {
-            background: none;
-            border: 2px solid #2a2a2a;
-            padding: 12px 30px;
-            font-family: 'Courier New', monospace;
-            font-size: 1em;
-            font-weight: bold;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            color: #2a2a2a;
-        }
-
-        body.dark-mode nav button {
-            border-color: #e8e8e8;
-            color: #e8e8e8;
-        }
-
-        nav button:hover {
-            background: #2a2a2a;
-            color: #f5f1e8;
-            transform: translateY(-2px);
-        }
-
-        body.dark-mode nav button:hover {
-            background: #e8e8e8;
-            color: #1a1a1a;
-        }
-
-        nav button.active {
-            background: #2a2a2a;
-            color: #f5f1e8;
-        }
-
-        body.dark-mode nav button.active {
-            background: #e8e8e8;
-            color: #1a1a1a;
-        }
-
-        .section {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .content-box {
-            background: rgba(255, 255, 255, 0.6);
-            border: 3px solid #2a2a2a;
-            padding: 40px;
-            margin-bottom: 30px;
-            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .content-box {
-            background: rgba(40, 40, 40, 0.6);
-            border-color: #e8e8e8;
-            box-shadow: 8px 8px 0 rgba(255, 255, 255, 0.1);
-        }
-
-        h2 {
-            font-size: 2em;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            border-bottom: 2px solid #2a2a2a;
-            padding-bottom: 10px;
-            transition: border-color 0.3s ease;
-        }
-
-        body.dark-mode h2 {
-            border-bottom-color: #e8e8e8;
-        }
-
-        a {
-            color: #2a7d67;
-        }
-
-        body.dark-mode a {
-            color: #6bc5b0;
-        }
-
-        /* Photography Gallery */
-        .gallery-intro {
-            text-align: center;
-            margin-bottom: 30px;
-            font-style: italic;
-        }
-
-        .series-section {
-            margin-bottom: 50px;
-        }
-
-        .series-header {
-            font-size: 1.5em;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 15px;
-            padding-left: 20px;
-            border-left: 5px solid #2a2a2a;
-            transition: border-color 0.3s ease;
-        }
-
-        body.dark-mode .series-header {
-            border-left-color: #e8e8e8;
-        }
-
-        .series-description {
-            padding-left: 20px;
-            margin-bottom: 20px;
-            opacity: 0.7;
-            font-style: italic;
-        }
-
-        .gallery-container {
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 20px 0;
-            margin: 0 -20px;
-        }
-
-        .gallery-container::-webkit-scrollbar {
-            height: 12px;
-        }
-
-        .gallery-container::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
-            border: 2px solid #2a2a2a;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .gallery-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: #e8e8e8;
-        }
-
-        .gallery-container::-webkit-scrollbar-thumb {
-            background: #2a2a2a;
-            border: 2px solid #f5f1e8;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .gallery-container::-webkit-scrollbar-thumb {
-            background: #e8e8e8;
-            border-color: #1a1a1a;
-        }
-
-        .gallery-grid {
-            display: inline-flex;
-            gap: 30px;
-            padding: 0 20px;
-        }
-
-        .exhibition-card {
-            flex: 0 0 280px;
-            height: 280px;
-            background: #fff;
-            border: 3px solid #2a2a2a;
-            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-        }
-
-        body.dark-mode .exhibition-card {
-            background: #2a2a2a;
-            border-color: #e8e8e8;
-            box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .exhibition-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.3);
-        }
-
-        body.dark-mode .exhibition-card:hover {
-            box-shadow: 10px 10px 0 rgba(255, 255, 255, 0.3);
-        }
-
-        .exhibition-image {
-            height: 280px;
-            background: #f0f0f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        body.dark-mode .exhibition-image {
-            background: #3a3a3a;
-        }
-
-        .exhibition-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .exhibition-info {
-            padding: 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .exhibition-title {
-            font-size: 1.2em;
-            font-weight: bold;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .exhibition-date {
-            font-size: 0.9em;
-            opacity: 0.6;
-            letter-spacing: 0.1em;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal.active {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            background: #f5f1e8;
-            border: 4px solid #2a2a2a;
-            padding: 20px;
-            max-width: 90vw;
-            max-height: 90vh;
-            width: auto;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
-            position: relative;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        body.dark-mode .modal-content {
-            background: #1a1a1a;
-            border-color: #e8e8e8;
-            box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
-        }
-
-        .modal-image {
-            max-width: 100%;
-            max-height: calc(90vh - 80px);
-            object-fit: contain;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 2em;
-            cursor: pointer;
-            border: none;
-            background: none;
-            font-family: 'Courier New', monospace;
-            font-weight: bold;
-            color: #2a2a2a;
-            transition: color 0.3s ease;
-        }
-
-        body.dark-mode .close-modal {
-            color: #e8e8e8;
-        }
-
-        .close-modal:hover {
-            color: #666;
-        }
-
-        body.dark-mode .close-modal:hover {
-            color: #aaa;
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 80px;
-            padding-top: 30px;
-            border-top: 3px solid #2a2a2a;
-            font-size: 0.9em;
-            letter-spacing: 0.1em;
-            transition: border-color 0.3s ease;
-        }
-
-        body.dark-mode footer {
-            border-top-color: #e8e8e8;
-        }
-
-        /* Mobile Menu */
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: 2px solid #2a2a2a;
-            padding: 12px 24px;
-            font-family: 'Courier New', monospace;
-            font-size: 1em;
-            font-weight: bold;
-            cursor: pointer;
-            text-transform: uppercase;
-            color: #2a2a2a;
-            margin: 0 auto;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .mobile-menu-btn {
-            border-color: #e8e8e8;
-            color: #e8e8e8;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            nav {
-                display: none;
-                flex-direction: column;
-                gap: 0;
-                margin: 20px 0;
-            }
-
-            nav.mobile-open {
-                display: flex;
-            }
-
-            nav button {
-                padding: 15px 20px;
-                font-size: 0.95em;
-                border-bottom: none;
-                width: 100%;
-                text-align: left;
-            }
-
-            nav button:last-child {
-                border-bottom: 2px solid #2a2a2a;
-            }
-
-            .content-box {
-                padding: 20px;
-            }
-
-            .exhibition-card {
-                flex: 0 0 240px;
-                height: 240px;
-            }
-
-            .exhibition-image {
-                height: 240px;
-            }
-        }
-    </style>
-    <style>
-        .job {
-            margin-bottom: 24px;
-        }
-
-        .role {
-            font-weight: 600;
-            font-size: 16px;
-            color: #555;
-        }
-
-        body.dark-mode .role {
-            color: #9aa4b2;
-        }
-
-        .company {
-            color: #3b8d79;
-            font-weight: 500;
-            margin-top: 2px;
-        }
-
-        .period,
-        .location {
-            font-size: 14px;
-            color: #666;
-        }
-
-        body.dark-mode .period,
-        body.dark-mode .location {
-            color: #9aa4b2;
-        }
-
-        .description {
-            margin-top: 6px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        body.dark-mode .description {
-            color: #9aa4b2;
-        }
-    </style>
-</head>
-
-<body class="dark-mode">
-    <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="Toggle dark mode">◐</button>
-
-    <div class="container">
-        <header>
-            <h2>Pouriya Zarbafian</h2>
-            <p class="subtitle">Engineer &amp; Researcher</p>
-        </header>
-
-        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰ Menu</button>
-
-        <nav id="mainNav">
-            <button class="nav-btn active" data-section="home">Home</button>
-            <button class="nav-btn" data-section="projects">Projects</button>
-            <button class="nav-btn" data-section="publications">Publications</button>
-            <button class="nav-btn" data-section="resume">R&eacute;sum&eacute;</button>
-            <button class="nav-btn" data-section="photography">Photography</button>
-        </nav>
-
-        <main>
-            <section id="home" class="section active">
-                <div style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h2>About Me</h2>
-                        <p>
-                        From research labs to production systems, I design and build distributed protocols. My work bridges academic rigor with hands-on engineering, shaped by a PhD in Distributed Systems and experience across Europe and Australia.
-                        </p>
-                        <br/>
-                        <p>
-                        I am working towards the vision of an ubiquitous blockchain, applying rigorous protocol design and high-performance Rust to help bridge the gap between theoretical security and global scale.
-                        </p>
-                        <br/>
-                        <p>Get in touch by email: pouriya (A&nbsp;T) zarbafian (dօt) com</p>
-                    </div>
-                    <div style="flex: 0 0 280px; min-width: 250px;">
-                        <div style="border: 4px solid #2a2a2a; box-shadow: 8px 8px 0 rgba(0,0,0,0.2); transition: border-color 0.3s ease, box-shadow 0.3s ease;"
-                            class="profile-photo-container">
-                            <img src="photos/p.png" alt="Pouriya Zarbafian" style="width: 100%; display: block;">
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="projects" class="section">
-                <div class="content-box">
-                    <h2>Projects</h2>
-
-                    <div class="series-header">Blockchain</div>
-                    <p>
-                    <div class="pub">
-                        <a href="https://amaroo.com" target="_blank">Amaroo</a> - I am one of the founders of Amaroo.
-                    </div>
-                    </p>
-
-                    <div class="series-header" style="margin-top: 40px;">Agentic</div>
-                    <p>
-                    <div class="pub">
-                        <a href="https://kovee.cc" target="_blank">Kovee</a> - Shared spaces where people
-                        and agents collaborate across independent systems.
-                    </div>
-
-                    <div class="pub">
-                        <a href="https://akson.cc" target="_blank">Akson</a> - A local-first gateway for
-                        delegating work between agents through signed contracts.
-                    </div>
-
-                    <div class="pub">
-                        <a href="https://byom.cc" target="_blank">Byom</a> - A protocol and governance
-                        kernel for societies of humans and agents.
-                    </div>
-                    </p>
-
-                    <div class="series-header" style="margin-top: 40px;">Cryptography</div>
-                    <p>
-                    <div class="pub">
-                        <a href="https://vaein-online.github.io/cylor/" target="_blank">Cylor</a> - A research
-                        design for a hash-based digital signature system built on XMSS, with a reference
-                        implementation in Lean 4.
-                    </div>
-                    </p>
-
-                    <div class="series-header" style="margin-top: 40px;">Gossip and Consensus</div>
-                    <p>
-                    <div class="pub">
-                        <a href="https://github.com/zarbafian/lyra" target="_blank">Lyra</span></a> - Code
-                        source of the experimental evaluation of <a
-                            href="https://doi.ieeecomputersociety.org/10.1109/IPDPS54959.2023.00097"
-                            target="_blank">Lyra</a>.
-                    </div>
-
-                    <div class="pub">
-                        <a href="https://github.com/zarbafian/gossip-boys" target="_blank">Gossip Boys</span></a> - A
-                        simulator for gossip protocols
-                        based on the parameters presented in <a
-                            href="https://www.distributed-systems.net/my-data/papers/2007.tocs.pdf"
-                            target="_blank">Gossip-based Peer Sampling</a>.
-                    </div>
-
-                    <div class="pub">
-                        <a href="https://github.com/zarbafian/gossip" target="_blank">gossip</a> - A Rust library for
-                        data dissemination using gossip.
-                    </div>
-
-                    <div class="pub">
-                        See all my other projects on <a href="https://github.com/zarbafian?tab=repositories"
-                            target="_blank">GitHub</a>.
-                    </div>
-                    </p>
-                </div>
-            </section>
-
-            <section id="publications" class="section">
-                <div class="content-box">
-                    <h2>Publications</h2>
-
-                    <div class="series-header">PhD Thesis</div>
-                    <p>
-                    <div class="pub">
-                        <p><a href="https://ses.library.usyd.edu.au/handle/2123/33557" target="_blank">Optimising Order-Fairness in Blockchains using Ordering Linearizability.</a>
-                            P. Zarbafian:
-                            PhD Thesis, The University of Sydney, 2024.
-                        </p>
-                    </div>
-                    </p>
-
-                    <div class="series-header" style="margin-top: 40px;">Papers</div>
-                    <p>
-
-                    <div class="pub">
-                        <p><a href="https://eprint.iacr.org/2026/2645">Isotaxis: Optimal Asynchronous Byzantine Consensus with Ordering Linearizability.</a>
-                            V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian, X. Zhang:
-                            34th Annual Network and Distributed System Security Symposium (NDSS), 2027.
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://doi.ieeecomputersociety.org/10.1109/SP63933.2026.00029">Scalable Accountable Byzantine Agreement and Beyond.</a>
-                            P. Civit, D. Collins, V. Gramoli, R. Guerraoui, J. Komatovic, M. Vidigueira, P. Zarbafian:
-                            2026 IEEE Symposium on Security and Privacy (SP), 2026.
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://doi.org/10.1007/978-3-031-70903-6_13">Resilience to Chain-Quality Attacks in
-                                Fair Separability.</a>
-                            V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian:
-                            29th European Symposium on Research in Computer Security (ESORICS), 2024.
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://doi.ieeecomputersociety.org/10.1109/DSN58291.2024.00045"
-                                target="_blank">Optimal and Fair Ordering of Financial Transactions.</a>
-                            V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian:
-                            54th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN),
-                            2024.
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://doi.org/10.1007/978-3-031-51482-1_17" target="_blank">Aion: Secure
-                                Transaction Ordering using TEEs.</a>
-                            P. Zarbafian, V. Gramoli:
-                            28th European Symposium on Research in Computer Security (ESORICS), 2023.
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://doi.ieeecomputersociety.org/10.1109/IPDPS54959.2023.00097"
-                                target="_blank">Lyra: Fast and Scalable Resilience to Reordering Attacks in
-                                Blockchains</a>.
-                            P. Zarbafian, V. Gramoli:
-                            37th IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS), 2023.
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://doi.org/10.4230/LIPIcs.DISC.2021.63" target="_blank">BA: Ordered Reliable
-                                Broadcast and Fast Ordered Byzantine Consensus for Cryptocurrency</a>.
-                            P. Zarbafian, V. Gramoli:
-                            35th International Symposium on Distributed Computing (DISC), 2021. <a
-                                href="https://youtu.be/DYN1jifeWGY" target="_blank">Watch video</a>
-                        </p>
-                    </div>
-
-                    <div class="pub">
-                        <p><a href="https://www.researchgate.net/publication/4264138_Migrating_the_IT_environment_of_a_governmental_institution_to_a_SOA"
-                                target="_blank">Migrating the IT environment of a governmental institution to a SOA</a>.
-                            N. Biri, P. Bauler, F. Feltz, P. Zarbafian, K. Acem:
-                            IEEE International Conference on Services Computing (SCC), 2007.
-                        </p>
-                    </div>
-                    </p>
-                </div>
-            </section>
-
-            <section id="resume" class="section">
-                <div class="content-box">
-                    <div class="resume">
-                        <h2>R&eacute;sum&eacute;</h2>
-                        <section>
-
-                            <div class="job">
-                                <div class="role">Protocol Engineer</div>
-                                <div class="company"><a href="https://amaroo.com/" target="_blank">Amaroo</a></div>
-                                <div class="period">Since Dec 2023</div>
-                                <div class="location">Sydney, New South Wales, Australia</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">PhD Candidate</div>
-                                <div class="company">University of Sydney</div>
-                                <div class="period">Mar 2021 – Feb 2025 · 4 yrs</div>
-                                <div class="description">Research in distributed systems, blockchain security, and
-                                    scalability.</div>
-                                <div class="location">Sydney, New South Wales, Australia</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">Principal Software Engineer</div>
-                                <div class="company">Global Jet Luxembourg</div>
-                                <div class="period">Aug 2017 – Feb 2021 · 3 yrs 7 mos</div>
-                                <div class="location">Hesp&eacute;range, Luxembourg</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">Senior Developer (Freelance)</div>
-                                <div class="company">Chambre des D&eacute;put&eacute;s</div>
-                                <div class="period">Jan 2017 – Apr 2017 · 4 mos</div>
-                                <div class="location">Luxembourg, Luxembourg</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">Solutions Architect</div>
-                                <div class="company">Q-Leap</div>
-                                <div class="period">Oct 2015 – Jan 2017 · 1 yr 4 mos</div>
-                                <div class="location">Luxembourg, Luxembourg</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">Senior Consultant</div>
-                                <div class="company">Hamlet Consulting Luxembourg</div>
-                                <div class="period">Jan 2015 – Oct 2015 · 10 mos</div>
-                                <div class="description">Application Engineer for SIX Payment Services.</div>
-                                <div class="location">Leudelange, Luxembourg</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">Software Test Engineer</div>
-                                <div class="company">I.R.I.S. Product and Technologies</div>
-                                <div class="period">May 2010 – Jun 2014 · 4 yrs 2 mos</div>
-                                <div class="location">Windhof, Luxembourg</div>
-                            </div>
-
-                            <div class="job">
-                                <div class="role">Researcher</div>
-                                <div class="company">Luxembourg Institute of Science and Technology (LIST)</div>
-                                <div class="period">Nov 2005 – Aug 2009 · 3 yrs 10 mos</div>
-                                <div class="location">Belvaux, Luxembourg</div>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </section>
-
-            <section id="photography" class="section">
-                <div class="content-box">
-                    <h2>Photography</h2>
-                    <p class="gallery-intro">A collection of photographs.</p>
-                    <div id="seriesContainer"></div>
-                    <p class="gallery-intro">To be continued...</p>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2026 Zarbafian. All rights reserved.</p>
-        </footer>
-    </div>
-
-    <div class="modal" id="exhibitionModal">
-        <div class="modal-content">
-            <button class="close-modal" onclick="closeModal()">&times;</button>
-            <img id="modalImage" class="modal-image" src="" alt="">
-        </div>
-    </div>
-
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css">
     <script>
-        // Dark mode toggle
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
-        }
-
-        // Load dark mode preference
-        if (localStorage.getItem('darkMode') === 'enabled') {
-            document.body.classList.add('dark-mode');
-        }
-
-        // Mobile menu toggle
-        function toggleMobileMenu() {
-            const nav = document.getElementById('mainNav');
-            nav.classList.toggle('mobile-open');
-        }
-
-        // Navigation
-        const navButtons = document.querySelectorAll('.nav-btn');
-        const sections = document.querySelectorAll('.section');
-
-        navButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const targetSection = btn.dataset.section;
-
-                navButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                sections.forEach(s => s.classList.remove('active'));
-                document.getElementById(targetSection).classList.add('active');
-
-                // Close mobile menu after selection
-                if (window.innerWidth <= 768) {
-                    document.getElementById('mainNav').classList.remove('mobile-open');
-                }
-            });
-        });
-
-        // Exhibition data organized by series
-        const seriesData = [
-            {
-                name: "2013",
-                description: "",
-                exhibitions: [
-                    { thumbnail: "photos/2013/01_thu.jpg", fullImage: "photos/2013/01_img.jpg" },
-                    { thumbnail: "photos/2013/02_thu.jpg", fullImage: "photos/2013/02_img.jpg" },
-                    { thumbnail: "photos/2013/03_thu.jpg", fullImage: "photos/2013/03_img.jpg" },
-                    { thumbnail: "photos/2013/04_thu.jpg", fullImage: "photos/2013/04_img.jpg" },
-                    { thumbnail: "photos/2013/05_thu.jpg", fullImage: "photos/2013/05_img.jpg" },
-                    { thumbnail: "photos/2013/06_thu.jpg", fullImage: "photos/2013/06_img.jpg" },
-                    { thumbnail: "photos/2013/07_thu.jpg", fullImage: "photos/2013/07_img.jpg" },
-                    { thumbnail: "photos/2013/08_thu.jpg", fullImage: "photos/2013/08_img.jpg" }
-                ]
-            },
-            {
-                name: "2015",
-                description: "",
-                exhibitions: [
-                    { thumbnail: "photos/2015/boue_thu.JPG", fullImage: "photos/2015/boue_img.JPG" },
-                    { thumbnail: "photos/2015/briques_thu.JPG", fullImage: "photos/2015/briques_img.JPG" },
-                    { thumbnail: "photos/2015/mousse_thu.JPG", fullImage: "photos/2015/mousse_img.JPG" },
-                    { thumbnail: "photos/2015/pierre1_thu.JPG", fullImage: "photos/2015/pierre1_img.JPG" },
-                    { thumbnail: "photos/2015/pierre4_thu.JPG", fullImage: "photos/2015/pierre4_img.JPG" },
-                    { thumbnail: "photos/2015/pierre5_thu.JPG", fullImage: "photos/2015/pierre5_img.JPG" },
-                    { thumbnail: "photos/2015/pierre7_thu.JPG", fullImage: "photos/2015/pierre7_img.JPG" },
-                    { thumbnail: "photos/2015/tolle_thu.JPG", fullImage: "photos/2015/tolle_img.JPG" }
-                ]
-            },
-        ];
-
-        // Generate series and galleries
-        const seriesContainer = document.getElementById('seriesContainer');
-
-        seriesData.forEach((series, seriesIndex) => {
-            // Create series section
-            const seriesSection = document.createElement('div');
-            seriesSection.className = 'series-section';
-
-            const seriesHeader = document.createElement('div');
-            seriesHeader.className = 'series-header';
-            seriesHeader.textContent = series.name;
-
-            const galleryContainer = document.createElement('div');
-            galleryContainer.className = 'gallery-container';
-            galleryContainer.dataset.seriesIndex = seriesIndex;
-
-            const galleryGrid = document.createElement('div');
-            galleryGrid.className = 'gallery-grid';
-
-            // Add exhibition cards
-            series.exhibitions.forEach((ex, index) => {
-                const card = document.createElement('div');
-                card.className = 'exhibition-card';
-                card.innerHTML = `
-                    <div class="exhibition-image">
-                        <img src="${ex.thumbnail}" alt="Photo ${index + 1}" loading="lazy">
-                    </div>
-                `;
-                card.addEventListener('click', () => {
-                    openModal(ex);
-                });
-                galleryGrid.appendChild(card);
-            });
-
-            galleryContainer.appendChild(galleryGrid);
-            seriesSection.appendChild(seriesHeader);
-
-            // Only add description if it exists
-            if (series.description) {
-                const seriesDesc = document.createElement('div');
-                seriesDesc.className = 'series-description';
-                seriesDesc.textContent = series.description;
-                seriesSection.appendChild(seriesDesc);
-            }
-
-            seriesSection.appendChild(galleryContainer);
-            seriesContainer.appendChild(seriesSection);
-        });
-
-        // Modal functions
-        function openModal(exhibition) {
-            const modal = document.getElementById('exhibitionModal');
-            const modalImage = document.getElementById('modalImage');
-            modalImage.src = exhibition.fullImage;
-            modalImage.alt = 'Full resolution photo';
-            modal.classList.add('active');
-        }
-
-        function closeModal() {
-            document.getElementById('exhibitionModal').classList.remove('active');
-        }
-
-        // Close modal on background click
-        document.getElementById('exhibitionModal').addEventListener('click', (e) => {
-            if (e.target.id === 'exhibitionModal') {
-                closeModal();
-            }
-        });
-
-        // Close modal on escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-            }
-        });
+        try {
+            if (localStorage.getItem('darkMode') === 'disabled') document.documentElement.dataset.theme = 'light';
+        } catch {}
     </script>
-</body>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/sculpture.js" defer></script>
+    <script data-goatcounter="https://pouriya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="monogram" viewBox="8 15 49 34">
+            <path fill="currentColor" stroke="none" d="M9 16h18a10 10 0 0 1 0 20H16v12H9V29h18a3 3 0 0 0 0-6H9Zm28 0h19v6L37 41h19v7H26v-6l19-19h-5a13 13 0 0 0-3-7Z"/>
+        </symbol>
+        <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+        <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+        <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v2.2m0 17.6V23M1 12h2.2m17.6 0H23M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+        <symbol id="moon" viewBox="0 0 24 24"><path d="M21.4 14.4A9.7 9.7 0 0 1 9.6 2.6a9.7 9.7 0 1 0 11.8 11.8Z"/></symbol>
+        <symbol id="github" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.62 22.41c.58.1.79-.25.79-.56v-2.2c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.14v3.22c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .8Z"/>
+        </symbol>
+        <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></symbol>
+    </svg>
+    <a class="skip" href="#home">Skip to content</a>
+    <header>
+        <div class="wrap bar">
+            <a class="brand" href="#home" aria-label="Pouriya Zarbafian home"><svg><use href="#monogram"/></svg></a>
+            <nav id="navigation" aria-label="Main">
+                <a href="#home" aria-current="location">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#publications">Publications</a>
+                <a href="#photography">Photography</a>
+                <a href="#about">About</a>
+            </nav>
+            <div class="actions">
+                <button type="button" class="icon-button theme js" aria-label="Switch to light mode">
+                    <svg class="light-icon"><use href="#sun"/></svg>
+                    <svg class="dark-icon"><use href="#moon"/></svg>
+                </button>
+                <a class="pill contact" href="mailto:pouriya@zarbafian.com" data-dialog="contact">Contact <svg><use href="#out"/></svg></a>
+                <button type="button" class="icon-button menu js" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
+                    <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
 
+    <main>
+        <section class="wrap hero" id="home" aria-labelledby="name">
+            <div class="intro">
+                <a class="identity" href="#about">
+                    <img src="photos/avatar.webp" width="52" height="52" alt="About Pouriya Zarbafian">
+                    <span>Engineer &amp; Researcher</span>
+                </a>
+                <h1 id="name">Pouriya<br>Zarbafian</h1>
+                <p>I design distributed protocols and build high-performance systems in Rust.</p>
+                <div class="hero-links">
+                    <a class="pill primary" href="#projects">View projects <svg class="down"><use href="#arrow"/></svg></a>
+                    <a class="github" href="https://github.com/zarbafian" target="_blank" rel="noopener">
+                        <svg><use href="#github"/></svg>GitHub<svg><use href="#out"/></svg>
+                    </a>
+                </div>
+            </div>
+            <figure class="sculpture" aria-label="Interactive 3D gallery">
+                <div class="art">
+                    <canvas width="1500" height="1020" role="img" title="Drag or use the arrow keys to rotate" aria-label="Particle sculpture. Drag or use the arrow keys to rotate."></canvas>
+                </div>
+                <figcaption>
+                    <button class="icon-button prev" type="button" data-step="-1" aria-label="Previous sculpture"><svg class="left"><use href="#arrow"/></svg></button>
+                    <span class="caption" aria-live="polite" aria-atomic="true"><span data-number>01</span><span data-name>Torus knot</span></span>
+                    <button class="icon-button" type="button" data-step="1" aria-label="Next sculpture"><svg><use href="#arrow"/></svg></button>
+                    <button class="icon-button" type="button" data-play aria-label="Pause motion">
+                        <svg viewBox="0 0 20 20" class="pause"><path d="M7 4v12m6-12v12"/></svg>
+                        <svg viewBox="0 0 20 20" class="play"><path d="M6 4v12l10-6Z"/></svg>
+                    </button>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="wrap block" id="projects" aria-labelledby="projects-title">
+            <div class="heading">
+                <h2 id="projects-title">Selected projects</h2>
+                <button class="more js" aria-expanded="false" aria-controls="other-projects">
+                    <span>View all projects</span><span>Show selected</span><svg><use href="#arrow"/></svg>
+                </button>
+            </div>
+            <div class="features">
+                <a class="card" href="https://amaroo.com" target="_blank" rel="noopener">
+                    <div class="cover"><img src="assets/covers/amaroo.webp" width="1120" height="560" alt=""></div>
+                    <div class="card-text">
+                        <h3>Amaroo <svg><use href="#out"/></svg></h3>
+                        <p>A consensus protocol that lets independent blockchains share security.</p>
+                    </div>
+                </a>
+                <a class="card" href="https://github.com/zarbafian/stillwater" data-dialog="stillwater">
+                    <div class="cover"><img src="assets/covers/stillwater.webp" width="1120" height="560" alt=""></div>
+                    <div class="card-text">
+                        <h3>Stillwater <svg><use href="#out"/></svg></h3>
+                        <p>An illustrated introduction to Vipassanā meditation, with exercises and a private journal.</p>
+                    </div>
+                </a>
+                <a class="card" href="https://kovee.cc" target="_blank" rel="noopener">
+                    <div class="cover"><img src="assets/covers/kovee.webp" width="1120" height="560" alt=""></div>
+                    <div class="card-text">
+                        <h3>Kovee <svg><use href="#out"/></svg></h3>
+                        <p>Shared spaces where people and AI agents collaborate across independent systems.</p>
+                    </div>
+                </a>
+            </div>
+            <div id="other-projects">
+                <div class="archive">
+                    <a href="https://akson.cc" target="_blank" rel="noopener">
+                        <img src="assets/covers/akson.svg" alt="" loading="lazy">
+                        <div><h3>Akson</h3><p>A local-first gateway for delegating work between agents through signed contracts.</p></div>
+                        <svg><use href="#out"/></svg>
+                    </a>
+                    <a href="https://byom.cc" target="_blank" rel="noopener">
+                        <img src="assets/covers/byom.svg" alt="" loading="lazy">
+                        <div><h3>Byom</h3><p>A protocol and governance kernel for societies of humans and agents.</p></div>
+                        <svg><use href="#out"/></svg>
+                    </a>
+                    <a href="https://vaein-online.github.io/cylor/" target="_blank" rel="noopener">
+                        <img src="assets/covers/cylor.svg" alt="" loading="lazy">
+                        <div><h3>Cylor</h3><p>A hash-based signature system built on XMSS, with a reference implementation in Lean 4.</p></div>
+                        <svg><use href="#out"/></svg>
+                    </a>
+                    <a href="https://github.com/zarbafian/lyra" target="_blank" rel="noopener">
+                        <img src="assets/covers/lyra.svg" alt="" loading="lazy">
+                        <div><h3>Lyra</h3><p>Experiments evaluating how blockchains can resist transaction reordering.</p></div>
+                        <svg><use href="#out"/></svg>
+                    </a>
+                    <a href="https://github.com/zarbafian/gossip-boys" target="_blank" rel="noopener">
+                        <img src="assets/covers/gossip-boys.svg" alt="" loading="lazy">
+                        <div><h3>Gossip Boys</h3><p>A simulator for studying gossip protocols and peer sampling.</p></div>
+                        <svg><use href="#out"/></svg>
+                    </a>
+                    <a href="https://github.com/zarbafian/gossip" target="_blank" rel="noopener">
+                        <img src="assets/covers/gossip.svg" alt="" loading="lazy">
+                        <div><h3>gossip</h3><p>A Rust library for spreading data across a network using gossip.</p></div>
+                        <svg><use href="#out"/></svg>
+                    </a>
+                </div>
+                <div class="related">
+                    <a href="https://www.distributed-systems.net/my-data/papers/2007.tocs.pdf">Gossip-based Peer Sampling <svg><use href="#out"/></svg></a>
+                    <a href="https://github.com/zarbafian?tab=repositories">All repositories on GitHub <svg><use href="#out"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="wrap block" id="publications" aria-labelledby="pub-title">
+            <div class="heading">
+                <h2 id="pub-title">Publications</h2>
+                <button class="more js" aria-expanded="false" aria-controls="other-papers">
+                    <span>View all papers</span><span>Show fewer</span><svg><use href="#arrow"/></svg>
+                </button>
+            </div>
+            <article class="paper">
+                <div class="meta"><time>2027</time><span title="34th Annual Network and Distributed System Security Symposium (NDSS), 2027.">NDSS</span></div>
+                <div>
+                    <h3><a href="https://eprint.iacr.org/2026/2645" target="_blank" rel="noopener">Isotaxis: Optimal Asynchronous Byzantine Consensus with Ordering Linearizability<svg><use href="#out"/></svg></a></h3>
+                    <p>V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian, X. Zhang</p>
+                </div>
+            </article>
+            <article class="paper">
+                <div class="meta"><time>2026</time><span title="2026 IEEE Symposium on Security and Privacy (SP), 2026.">IEEE S&amp;P</span></div>
+                <div>
+                    <h3><a href="https://doi.ieeecomputersociety.org/10.1109/SP63933.2026.00029" target="_blank" rel="noopener">Scalable Accountable Byzantine Agreement and Beyond<svg><use href="#out"/></svg></a></h3>
+                    <p>P. Civit, D. Collins, V. Gramoli, R. Guerraoui, J. Komatovic, M. Vidigueira, P. Zarbafian</p>
+                </div>
+            </article>
+            <article class="paper">
+                <div class="meta"><time>2024</time><span title="PhD Thesis, The University of Sydney, 2024.">PhD thesis</span></div>
+                <div>
+                    <h3><a href="https://ses.library.usyd.edu.au/handle/2123/33557" target="_blank" rel="noopener">Optimising Order-Fairness in Blockchains using Ordering Linearizability<svg><use href="#out"/></svg></a></h3>
+                    <p>P. Zarbafian · University of Sydney</p>
+                </div>
+            </article>
+            <div id="other-papers">
+                <article class="paper">
+                    <div class="meta"><time>2024</time><span title="29th European Symposium on Research in Computer Security (ESORICS), 2024.">ESORICS</span></div>
+                    <div>
+                        <h3><a href="https://doi.org/10.1007/978-3-031-70903-6_13" target="_blank" rel="noopener">Resilience to Chain-Quality Attacks in Fair Separability<svg><use href="#out"/></svg></a></h3>
+                        <p>V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian</p>
+                    </div>
+                </article>
+                <article class="paper">
+                    <div class="meta"><time>2024</time><span title="54th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), 2024.">DSN</span></div>
+                    <div>
+                        <h3><a href="https://doi.ieeecomputersociety.org/10.1109/DSN58291.2024.00045" target="_blank" rel="noopener">Optimal and Fair Ordering of Financial Transactions<svg><use href="#out"/></svg></a></h3>
+                        <p>V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian</p>
+                    </div>
+                </article>
+                <article class="paper">
+                    <div class="meta"><time>2023</time><span title="28th European Symposium on Research in Computer Security (ESORICS), 2023.">ESORICS</span></div>
+                    <div>
+                        <h3><a href="https://doi.org/10.1007/978-3-031-51482-1_17" target="_blank" rel="noopener">Aion: Secure Transaction Ordering using TEEs<svg><use href="#out"/></svg></a></h3>
+                        <p>P. Zarbafian, V. Gramoli</p>
+                    </div>
+                </article>
+                <article class="paper">
+                    <div class="meta"><time>2023</time><span title="37th IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS), 2023.">IPDPS</span></div>
+                    <div>
+                        <h3><a href="https://doi.ieeecomputersociety.org/10.1109/IPDPS54959.2023.00097" target="_blank" rel="noopener">Lyra: Fast and Scalable Resilience to Reordering Attacks in Blockchains<svg><use href="#out"/></svg></a></h3>
+                        <p>P. Zarbafian, V. Gramoli</p>
+                    </div>
+                </article>
+                <article class="paper">
+                    <div class="meta"><time>2021</time><span title="35th International Symposium on Distributed Computing (DISC), 2021.">DISC</span></div>
+                    <div>
+                        <h3><a href="https://doi.org/10.4230/LIPIcs.DISC.2021.63" target="_blank" rel="noopener">BA: Ordered Reliable Broadcast and Fast Ordered Byzantine Consensus for Cryptocurrency<svg><use href="#out"/></svg></a></h3>
+                        <p>P. Zarbafian, V. Gramoli · <a href="https://youtu.be/DYN1jifeWGY">Watch video</a></p>
+                    </div>
+                </article>
+                <article class="paper">
+                    <div class="meta"><time>2007</time><span title="IEEE International Conference on Services Computing (SCC), 2007.">SCC</span></div>
+                    <div>
+                        <h3><a href="https://www.researchgate.net/publication/4264138_Migrating_the_IT_environment_of_a_governmental_institution_to_a_SOA" target="_blank" rel="noopener">Migrating the IT environment of a governmental institution to a SOA<svg><use href="#out"/></svg></a></h3>
+                        <p>N. Biri, P. Bauler, F. Feltz, P. Zarbafian, K. Acem</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="wrap block" id="photography" aria-labelledby="photo-title">
+            <div class="heading">
+                <h2 id="photo-title">Photography</h2>
+                <div class="series js" role="group" aria-label="Photo series">
+                    <button type="button" aria-pressed="true" aria-controls="series-2013">2013</button>
+                    <button type="button" aria-pressed="false" aria-controls="series-2015">2015</button>
+                </div>
+            </div>
+            <div class="photos" id="series-2013" aria-label="2013 photographs" role="group">
+                <a href="photos/2013/01_img.jpg"><img src="photos/2013/01_thu.jpg" alt="A seal resting its head against a neighbour on the sand" loading="lazy"></a>
+                <a href="photos/2013/02_img.jpg"><img src="photos/2013/02_thu.jpg" alt="A pedestrian passing a black and white portrait mural" loading="lazy"></a>
+                <a href="photos/2013/03_img.jpg"><img src="photos/2013/03_thu.jpg" alt="Looking through peeling blue doors into a tiled hallway" loading="lazy"></a>
+                <a href="photos/2013/04_img.jpg"><img src="photos/2013/04_thu.jpg" alt="A knot in a weathered tree trunk" loading="lazy"></a>
+                <a href="photos/2013/05_img.jpg"><img src="photos/2013/05_thu.jpg" alt="A silhouette walking through a sunlit brick archway" loading="lazy"></a>
+                <a href="photos/2013/06_img.jpg"><img src="photos/2013/06_thu.jpg" alt="A rocky plain beneath a blue sky" loading="lazy"></a>
+                <a href="photos/2013/07_img.jpg"><img src="photos/2013/07_thu.jpg" alt="Rounded hills overlooking the sea" loading="lazy"></a>
+                <a href="photos/2013/08_img.jpg"><img src="photos/2013/08_thu.jpg" alt="Clusters of bright red flowers rising from dark soil" loading="lazy"></a>
+            </div>
+            <div class="photos" id="series-2015" aria-label="2015 photographs" role="group">
+                <a href="photos/2015/boue_img.JPG"><img src="photos/2015/boue_thu.JPG" alt="Cracked mud in shades of grey" loading="lazy"></a>
+                <a href="photos/2015/briques_img.JPG"><img src="photos/2015/briques_thu.JPG" alt="Layers of pink, orange and green paint on brick" loading="lazy"></a>
+                <a href="photos/2015/mousse_img.JPG"><img src="photos/2015/mousse_thu.JPG" alt="Pale lichen spreading over a dark rock" loading="lazy"></a>
+                <a href="photos/2015/pierre1_img.JPG"><img src="photos/2015/pierre1_thu.JPG" alt="Striations of blue and gold in stone" loading="lazy"></a>
+                <a href="photos/2015/pierre4_img.JPG"><img src="photos/2015/pierre4_thu.JPG" alt="Pale horizontal marks across a dark surface" loading="lazy"></a>
+                <a href="photos/2015/pierre5_img.JPG"><img src="photos/2015/pierre5_thu.JPG" alt="A band of blue dividing rust and cream tones in rock" loading="lazy"></a>
+                <a href="photos/2015/pierre7_img.JPG"><img src="photos/2015/pierre7_thu.JPG" alt="A dark branching fissure in layered stone" loading="lazy"></a>
+                <a href="photos/2015/tolle_img.JPG"><img src="photos/2015/tolle_thu.JPG" alt="Rust spots on blue-grey sheet metal" loading="lazy"></a>
+            </div>
+        </section>
+
+        <section class="wrap block" id="about" aria-labelledby="about-title">
+            <div class="bio">
+                <img src="photos/portrait.webp" width="900" height="900" alt="Portrait of Pouriya Zarbafian" loading="lazy">
+                <div>
+                    <h2 id="about-title">About me</h2>
+                    <p>I’m a protocol engineer and co-founder of <a href="https://amaroo.com">Amaroo</a>, based in Sydney. I work on consensus, transaction ordering and the design of distributed systems.</p>
+                    <p>Before moving to Australia, I spent more than a decade building software in Luxembourg. My PhD at the University of Sydney explored how blockchains can order transactions fairly.</p>
+                    <a class="email" href="mailto:pouriya@zarbafian.com">pouriya@zarbafian.com <svg><use href="#out"/></svg></a>
+                </div>
+            </div>
+            <details id="resume">
+                <summary>Résumé <svg><use href="#plus"/></svg></summary>
+                <div class="job">
+                    <span>Dec 2023 – Present</span>
+                    <div><h3>Protocol Engineer</h3><p>Amaroo</p></div>
+                    <span>Sydney, Australia</span>
+                </div>
+                <div class="job">
+                    <span>Mar 2021 – Feb 2025</span>
+                    <div><h3>PhD Candidate</h3><p>University of Sydney</p></div>
+                    <span>Sydney, Australia</span>
+                </div>
+                <div class="job">
+                    <span>Aug 2017 – Feb 2021</span>
+                    <div><h3>Principal Software Engineer</h3><p>Global Jet Luxembourg</p></div>
+                    <span>Hespérange, Luxembourg</span>
+                </div>
+                <div class="job">
+                    <span>Jan 2017 – Apr 2017</span>
+                    <div><h3>Senior Developer (Freelance)</h3><p>Chambre des Députés</p></div>
+                    <span>Luxembourg</span>
+                </div>
+                <div class="job">
+                    <span>Oct 2015 – Jan 2017</span>
+                    <div><h3>Solutions Architect</h3><p>Q-Leap</p></div>
+                    <span>Luxembourg</span>
+                </div>
+                <div class="job">
+                    <span>Jan 2015 – Oct 2015</span>
+                    <div><h3>Senior Consultant</h3><p>Hamlet Consulting Luxembourg · SIX Payment Services</p></div>
+                    <span>Leudelange, Luxembourg</span>
+                </div>
+                <div class="job">
+                    <span>May 2010 – Jun 2014</span>
+                    <div><h3>Software Test Engineer</h3><p>I.R.I.S. Product and Technologies</p></div>
+                    <span>Windhof, Luxembourg</span>
+                </div>
+                <div class="job">
+                    <span>Nov 2005 – Aug 2009</span>
+                    <div><h3>Researcher</h3><p>Luxembourg Institute of Science and Technology (LIST)</p></div>
+                    <span>Belvaux, Luxembourg</span>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <span>© 2026 Pouriya Zarbafian</span>
+        <a href="#home">Back to top <svg class="up"><use href="#arrow"/></svg></a>
+    </footer>
+
+    <dialog id="contact" aria-labelledby="contact-title">
+        <form method="dialog"><button aria-label="Close contact" class="close icon-button"><svg><use href="#cross"/></svg></button></form>
+        <div class="dialog-body">
+            <h2 id="contact-title">Get in touch</h2>
+            <div class="address">
+                <a class="email" href="mailto:pouriya@zarbafian.com">pouriya@zarbafian.com <svg><use href="#out"/></svg></a>
+                <button class="icon-button" type="button" id="copy-email" aria-label="Copy email address" title="Copy email address"><svg><use href="#copy"/></svg></button>
+                <span class="message" role="status"></span>
+            </div>
+            <a class="github" href="https://github.com/zarbafian" target="_blank" rel="noopener">
+                <svg><use href="#github"/></svg>GitHub<svg><use href="#out"/></svg>
+            </a>
+        </div>
+    </dialog>
+    <dialog id="stillwater" aria-labelledby="book-title">
+        <form method="dialog"><button aria-label="Close overview" class="close icon-button"><svg><use href="#cross"/></svg></button></form>
+        <img class="book-cover" src="assets/covers/stillwater.webp" width="1120" height="560" loading="lazy" alt="A single boat on a moonlit lake">
+        <div class="dialog-body">
+            <h2 id="book-title">Stillwater</h2>
+            <p>An illustrated guide to Vipassanā meditation. Each of the nine chapters pairs a short reading with an exercise you can try using the built-in timer.</p>
+            <p>Write down what you notice and return another day to see how it changes. Your notes, bookmarks and reading position stay in your browser.</p>
+            <a class="github" href="https://github.com/zarbafian/stillwater" target="_blank" rel="noopener">
+                <svg><use href="#github"/></svg>View on GitHub<svg><use href="#out"/></svg>
+            </a>
+            <small>While the repository is private, you’ll need access to open it.</small>
+        </div>
+    </dialog>
+    <dialog id="viewer" aria-label="Photography viewer">
+        <form method="dialog"><button aria-label="Close photograph" class="close icon-button"><svg><use href="#cross"/></svg></button></form>
+        <img alt="">
+        <div class="viewer-controls">
+            <button class="icon-button" aria-label="Previous photograph" data-photo="-1"><svg class="left"><use href="#arrow"/></svg></button>
+            <span aria-live="polite"></span>
+            <button class="icon-button" aria-label="Next photograph" data-photo="1"><svg><use href="#arrow"/></svg></button>
+        </div>
+    </dialog>
+</body>
 </html>

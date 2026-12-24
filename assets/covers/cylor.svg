@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fda875" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fda875" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="thread" gradientTransform="rotate(50 .5 .5)">
+      <stop stop-color="#fff"/>
+      <stop offset=".45" stop-color="#fda875"/>
+      <stop offset="1" stop-color="#fda875" stop-opacity=".2"/>
+    </linearGradient>
+    <path id="curve" d="M34 22H86Q93 22 93 29V91Q93 98 86 98H34Q27 98 27 91V29Q27 22 34 22Z"/>
+  </defs>
+  <path fill="#080910" d="M0 0h120v120H0z"/>
+  <circle cx="60" cy="60" r="60" fill="url(#halo)"/>
+  <g fill="none" stroke="url(#thread)" stroke-width=".9">
+    <use href="#curve" transform="rotate(0 60 60)"/>
+    <use href="#curve" transform="rotate(5 60 60)"/>
+    <use href="#curve" transform="rotate(10 60 60)"/>
+    <use href="#curve" transform="rotate(15 60 60)"/>
+    <use href="#curve" transform="rotate(20 60 60)"/>
+    <use href="#curve" transform="rotate(25 60 60)"/>
+    <use href="#curve" transform="rotate(30 60 60)"/>
+    <use href="#curve" transform="rotate(35 60 60)"/>
+    <use href="#curve" transform="rotate(40 60 60)"/>
+    <use href="#curve" transform="rotate(45 60 60)"/>
+    <use href="#curve" transform="rotate(50 60 60)"/>
+    <use href="#curve" transform="rotate(55 60 60)"/>
+    <use href="#curve" transform="rotate(60 60 60)"/>
+    <use href="#curve" transform="rotate(65 60 60)"/>
+    <use href="#curve" transform="rotate(70 60 60)"/>
+    <use href="#curve" transform="rotate(75 60 60)"/>
+    <use href="#curve" transform="rotate(80 60 60)"/>
+    <use href="#curve" transform="rotate(85 60 60)"/>
+    <use href="#curve" transform="rotate(90 60 60)"/>
+  </g>
+</svg>
