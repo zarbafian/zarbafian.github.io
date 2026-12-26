@@ -4,7 +4,20 @@ The three featured covers use the built-in image generation tool. The original p
 
 The other projects use SVG line drawings. The particle sculptures are rendered by `assets/sculpture.js` using WebGL 2. The first frame of the knot also serves as the static fallback in `assets/knot.webp`.
 
-The two portrait sizes in `photos/avatar.webp` and `photos/portrait.webp` come from the supplied `pz2.png`.
+## Portraits
+
+The About portrait defaults to Orbit. Visitors can also select Strips or Tiles. Each pattern loops independently and has a matching still frame for reduced motion. The homepage uses the static image in `photos/avatar.webp`.
+
+`tools/render-portraits.mjs` aligns the original photograph with `photos/portrait.webp`, the existing AI edit derived from `pz2.png`. It renders the masks at 30 fps and checks the edited area of every frame. Only fully covered pixels count.
+
+To regenerate the clips and posters, run these commands at the repository root with Node.js, ImageMagick and GStreamer with the x264 encoder installed. The original JPEG stays outside the site.
+
+```sh
+node tools/render-portraits.mjs /path/to/IMG_2695.jpg photos/portraits
+./deploy.sh
+```
+
+The animations show different parts of the original photograph over time. The masks are a visual effect and do not keep those details private.
 
 ## Amaroo
 
