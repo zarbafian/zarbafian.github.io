@@ -12,7 +12,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="assets/site.css?v=2">
     <script>
         try {
             if (localStorage.getItem('darkMode') === 'disabled') document.documentElement.dataset.theme = 'light';
@@ -20,7 +20,7 @@
     </script>
     <script src="assets/site.js" defer></script>
     <script src="assets/sculpture.js" defer></script>
-    <script src="assets/portrait.js" defer></script>
+    <script src="assets/portrait.js?v=2" defer></script>
     <script data-goatcounter="https://pouriya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -241,7 +241,7 @@
         <section class="wrap block" id="photography" aria-labelledby="photo-title">
             <div class="heading">
                 <h2 id="photo-title">Photography</h2>
-                <div class="series segmented js" role="group" aria-label="Photo series">
+                <div class="series js" role="group" aria-label="Photo series">
                     <button type="button" aria-pressed="true" aria-controls="series-2013">2013</button>
                     <button type="button" aria-pressed="false" aria-controls="series-2015">2015</button>
                 </div>
@@ -275,23 +275,14 @@
                         poster="photos/portraits/orbit.webp" src="photos/portraits/orbit.mp4"
                         aria-label="Pouriya Zarbafian’s original photograph interwoven with his AI-edited portrait"></video>
                     <div class="portrait-controls" hidden>
-                        <div class="segmented" role="group" aria-label="Portrait mask">
-                            <button type="button" data-mask="orbit" aria-pressed="true">
-                                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6a4 4 0 1 1-4 4"/></svg>
-                                Orbit
-                            </button>
-                            <button type="button" data-mask="bands" aria-pressed="false">
-                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 12h14M3 16h14" transform="rotate(-25 10 10)"/></svg>
-                                Strips
-                            </button>
-                            <button type="button" data-mask="tiles" aria-pressed="false">
-                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 3.5 3.5L10 8 6.5 4.5ZM4.5 6.5 8 10l-3.5 3.5L1 10ZM15.5 7l3 3-3 3-3-3ZM10 13l2.5 2.5L10 18l-2.5-2.5Z"/></svg>
-                                Tiles
-                            </button>
-                        </div>
-                        <button type="button" class="icon-button" aria-label="Pause portrait animation">
+                        <button type="button" class="portrait-toggle" aria-label="Pause portrait animation">
                             <svg class="pause" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12"/></svg>
                             <svg class="play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12l10-6Z"/></svg>
+                        </button>
+                        <button type="button" class="portrait-mask" aria-label="Change portrait mask">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+                            </svg>
                         </button>
                     </div>
                 </div>

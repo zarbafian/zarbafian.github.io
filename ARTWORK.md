@@ -6,7 +6,7 @@ The other projects use SVG line drawings. The particle sculptures are rendered b
 
 ## Portraits
 
-The About portrait defaults to Orbit. Visitors can also select Strips or Tiles. Each pattern loops independently and has a matching still frame for reduced motion. The homepage uses the static image in `photos/avatar.webp`.
+The About portrait defaults to Orbit. The layers button cycles through Orbit, Strips and Tiles. Tap the portrait itself to pause or resume playback. Each pattern loops independently and has a matching still frame for reduced motion. The homepage uses the static image in `photos/avatar.webp`.
 
 `tools/render-portraits.mjs` aligns the original photograph with `photos/portrait.webp`, the existing AI edit derived from `pz2.png`. It renders the masks at 30 fps and checks the edited area of every frame. Only fully covered pixels count.
 

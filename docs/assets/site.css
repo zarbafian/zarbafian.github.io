@@ -80,7 +80,7 @@ svg {
 .pill, .icon-button { border-radius: 100px; }
 .icon-button { width: 40px; height: 40px; }
 .pill { height: 44px; padding-inline: 21px; border: 1px solid var(--stroke); }
-.icon-button:hover, .pill:hover, .segmented button:hover { background: var(--hover); }
+.icon-button:hover, .pill:hover, .series button:hover { background: var(--hover); }
 .pill:hover { border-color: var(--dim); }
 .github:hover, .email:hover, .more:hover, .related a:hover, footer a:hover { color: var(--accent); }
 .github svg:first-child { width: 21px; height: 21px; }
@@ -325,34 +325,44 @@ time { color: var(--sub); }
 .paper h3 a { display: flex; justify-content: space-between; gap: 2em; }
 .paper svg { color: var(--sub); margin-top: 5px; }
 .paper a:hover, .paper a:hover svg, .bio p a { color: var(--accent); }
-.segmented { display: flex; gap: 2px; border: 1px solid var(--line); padding: 3px; border-radius: 40px; }
-.segmented button { padding: 6px 17px; border-radius: 40px; color: var(--sub); font-size: 14px; }
-.segmented [aria-pressed=true] { color: var(--text); background: var(--hover); }
+.series { display: flex; gap: 2px; border: 1px solid var(--line); padding: 3px; border-radius: 40px; }
+.series button { padding: 6px 17px; border-radius: 40px; color: var(--sub); font-size: 14px; }
+.series [aria-pressed=true] { color: var(--text); background: var(--hover); }
 .photos:not([hidden]) { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .photos a { border-radius: 12px; overflow: hidden; cursor: zoom-in; }
 .photos img { width: 100%; aspect-ratio: 1.35; object-fit: cover; }
 .bio { display: grid; grid-template-columns: minmax(230px, 30%) minmax(0, 620px); gap: 9%; align-items: center; }
-.portrait { container-type: inline-size; }
+.portrait { position: relative; }
 .portrait video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; }
-.portrait-controls:not([hidden]) { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
-.portrait-controls .segmented { flex: 1; }
-.portrait-controls .segmented button {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 7px 0;
-    font-size: 13px;
-    font-weight: 500;
+.portrait-controls button { position: absolute; color: #fff; }
+.portrait-toggle { inset: 0; border-radius: 18px; }
+.portrait-toggle svg {
+    position: absolute;
+    bottom: 19px;
+    left: 19px;
+    stroke-width: 2.2;
+    filter: drop-shadow(0 1px 3px #000);
 }
-.portrait-controls svg { width: 16px; height: 16px; }
-.portrait-controls [aria-pressed=true] svg { color: var(--accent); }
-.portrait-controls .icon-button { border: 1px solid var(--stroke); }
-.portrait-controls .icon-button svg { stroke-width: 2.2; }
-@container (width < 302px) {
-    .portrait-controls .segmented svg { display: none; }
+.portrait-toggle:not(:hover, :focus-visible) .pause { opacity: 0; }
+.portrait-mask {
+    right: 8px;
+    bottom: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
 }
+.portrait-mask svg {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    border-radius: 50%;
+    border: 1px solid #ffffff42;
+    background: #090b18a8;
+    backdrop-filter: blur(10px);
+}
+.portrait-mask:is(:hover, :focus-visible) svg { background: #090b18ed; border-color: #ffffff99; }
 .bio p { font-size: 17px; margin-top: 18px; }
 .email { color: var(--text); font-size: 17px; }
 .bio .email { margin-top: 26px; }

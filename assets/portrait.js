@@ -1,8 +1,14 @@
 (() => {
     const portrait = document.querySelector('.portrait video');
     const controls = document.querySelector('.portrait-controls');
-    const toggle = controls.querySelector('.icon-button');
-    const choices = controls.querySelectorAll('[data-mask]');
+    const toggle = controls.querySelector('.portrait-toggle');
+    const cycle = controls.querySelector('.portrait-mask');
+    const masks = [
+        { name: 'Orbit', file: 'orbit' },
+        { name: 'Strips', file: 'bands' },
+        { name: 'Tiles', file: 'tiles' }
+    ];
+    let index = 0;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     let playing = !reduced.matches;
@@ -25,16 +31,20 @@
         }
     }
 
-    for (const button of choices) {
-        button.addEventListener('click', () => {
-            if (button.getAttribute('aria-pressed') === 'true') return;
-            for (const choice of choices) choice.setAttribute('aria-pressed', choice === button);
-            const path = 'photos/portraits/' + button.dataset.mask;
-            portrait.poster = path + '.webp';
-            portrait.src = path + '.mp4';
-            syncPlayback();
-        });
+    function updateMaskLabel() {
+        const next = masks[(index + 1) % masks.length];
+        cycle.title = 'Change portrait mask from ' + masks[index].name + ' to ' + next.name;
+        cycle.setAttribute('aria-label', cycle.title);
     }
+
+    cycle.addEventListener('click', () => {
+        index = (index + 1) % masks.length;
+        const path = 'photos/portraits/' + masks[index].file;
+        portrait.poster = path + '.webp';
+        portrait.src = path + '.mp4';
+        updateMaskLabel();
+        syncPlayback();
+    });
 
     toggle.addEventListener('click', () => {
         setPlaying(!playing);
@@ -52,6 +62,7 @@
     document.querySelectorAll('dialog').forEach(dialog => dialogs.observe(dialog, { attributeFilter: ['open'] }));
     document.addEventListener('visibilitychange', syncPlayback);
     setPlaying(playing);
+    updateMaskLabel();
     controls.hidden = false;
     observer.observe(portrait);
 })();
