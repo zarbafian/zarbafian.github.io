@@ -284,7 +284,7 @@ h3 { font-size: 21px; line-height: 1.35; font-weight: 510; letter-spacing: -.025
 .card svg { color: var(--sub); width: 21px; height: 21px; }
 .card:hover { border-color: var(--stroke); }
 .card:hover svg, .archive a:hover svg { color: var(--accent); }
-.card p, .archive p, .paper p, .job p, .bio p, .dialog-body p {
+.card p, .archive p, .paper p, .job p, .bio p {
     color: var(--sub);
     font-size: 15px;
     line-height: 1.6;
@@ -333,7 +333,7 @@ time { color: var(--sub); }
 .photos img { width: 100%; aspect-ratio: 1.35; object-fit: cover; }
 .bio { display: grid; grid-template-columns: minmax(230px, 30%) minmax(0, 620px); gap: 9%; align-items: center; }
 .bio img { width: 100%; border-radius: 18px; }
-.bio p, .dialog-body p { font-size: 17px; margin-top: 18px; }
+.bio p { font-size: 17px; margin-top: 18px; }
 .email { color: var(--text); font-size: 17px; }
 .bio .email { margin-top: 26px; }
 details { border-block: 1px solid var(--line); margin-top: 56px; }
@@ -365,7 +365,6 @@ dialog::backdrop { background: #020309c9; backdrop-filter: blur(9px); }
 .dialog-body { padding: 34px; }
 .dialog-body h2 { font-size: 30px; }
 .dialog-body .github { margin-top: 25px; }
-.dialog-body small { display: block; color: var(--sub); margin-top: 10px; }
 #contact { width: 440px; }
 .address { position: relative; margin-top: 24px; }
 .message { position: absolute; right: 0; top: 100%; color: var(--sub); font-size: 13px; }
@@ -523,7 +522,7 @@ dialog::backdrop { background: #020309c9; backdrop-filter: blur(9px); }
     .job h3 { font-size: 18px; }
     footer, footer a { font-size: 12px; }
     .dialog-body { padding: 24px; }
-    .dialog-body p, .email { font-size: 15px; }
+    .email { font-size: 15px; }
     .dialog-body h2 { font-size: 25px; }
     .address { gap: 2px; }
 }
