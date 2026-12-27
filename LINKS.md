@@ -10,6 +10,7 @@ Choose a year or open a photo, then copy the address bar to share that view. You
 | --- | --- |
 | [2013](https://zarbafian.com/#photography/2013) | [1](https://zarbafian.com/#photography/2013/1) · [2](https://zarbafian.com/#photography/2013/2) · [3](https://zarbafian.com/#photography/2013/3) · [4](https://zarbafian.com/#photography/2013/4) · [5](https://zarbafian.com/#photography/2013/5) · [6](https://zarbafian.com/#photography/2013/6) · [7](https://zarbafian.com/#photography/2013/7) · [8](https://zarbafian.com/#photography/2013/8) |
 | [2015](https://zarbafian.com/#photography/2015) | [1](https://zarbafian.com/#photography/2015/1) · [2](https://zarbafian.com/#photography/2015/2) · [3](https://zarbafian.com/#photography/2015/3) · [4](https://zarbafian.com/#photography/2015/4) · [5](https://zarbafian.com/#photography/2015/5) · [6](https://zarbafian.com/#photography/2015/6) · [7](https://zarbafian.com/#photography/2015/7) · [8](https://zarbafian.com/#photography/2015/8) |
+| [2021 · Black Forest](https://zarbafian.com/#photography/2021) | [1](https://zarbafian.com/#photography/2021/1) · [2](https://zarbafian.com/#photography/2021/2) · [3](https://zarbafian.com/#photography/2021/3) · [4](https://zarbafian.com/#photography/2021/4) · [5](https://zarbafian.com/#photography/2021/5) · [6](https://zarbafian.com/#photography/2021/6) · [7](https://zarbafian.com/#photography/2021/7) · [8](https://zarbafian.com/#photography/2021/8) |
 
 ## Projects
 

@@ -19,6 +19,12 @@ The smaller illustrations in `assets/covers/` use a 120 × 120 SVG viewBox and n
 
 The particle sculptures are rendered by `assets/sculpture.js` using WebGL 2. The first frame of the knot also serves as the static fallback in `assets/knot.webp`.
 
+## Photography
+
+Place the full-size JPEG exports in `photos/YEAR/` with names ending in `_img.jpg` or `_img.JPG`. Run `./tools/make-thumbnails.sh photos/2021` with ImageMagick to generate the matching `_thu` files for that year. The script preserves the aspect ratio, limits the long edge to 450 pixels and leaves the full-size exports untouched.
+
+For a new year, add its link and gallery to `index.html`, then update `LINKS.md` and run `./deploy.sh`. Photo URLs use the order of the links within each gallery. Append new photos to keep earlier links stable.
+
 ## Portraits
 
 The About portrait defaults to Orbit. The layers button cycles through Orbit, Strips and Tiles. Tap the portrait itself to pause or resume playback. Each pattern loops independently and has a matching still frame for reduced motion. The homepage uses the static image in `photos/avatar.webp`.

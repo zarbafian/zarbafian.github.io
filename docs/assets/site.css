@@ -572,6 +572,7 @@ dialog::backdrop { background: #020309c9; backdrop-filter: blur(9px); }
 }
 @media (max-width: 365px) {
     .heading { flex-wrap: wrap; gap: 0 8px; }
+    .series a { padding-inline: 7px; }
     .primary { padding-inline: 14px; }
     .hero-links { gap: 18px; }
     .caption { min-width: 132px; letter-spacing: .05em; }
