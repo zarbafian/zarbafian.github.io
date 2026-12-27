@@ -12,15 +12,15 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/site.css?v=3">
+    <link rel="stylesheet" href="assets/site.css?v=4">
     <script>
         try {
             if (localStorage.getItem('darkMode') === 'disabled') document.documentElement.dataset.theme = 'light';
         } catch {}
     </script>
-    <script src="assets/site.js" defer></script>
-    <script src="assets/sculpture.js" defer></script>
-    <script src="assets/portrait.js?v=2" defer></script>
+    <script src="assets/site.js?v=2" defer></script>
+    <script src="assets/sculpture.js?v=2" defer></script>
+    <script src="assets/portrait.js?v=3" defer></script>
     <script data-goatcounter="https://pouriya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -98,26 +98,26 @@
         <section class="wrap block" id="projects" aria-labelledby="projects-title">
             <div class="heading">
                 <h2 id="projects-title">Selected projects</h2>
-                <button class="more js" aria-expanded="false" aria-controls="other-projects">
+                <a class="more js" href="#projects/all" aria-expanded="false" aria-controls="other-projects">
                     <span>View all projects</span><span>Show selected</span><svg><use href="#arrow"/></svg>
-                </button>
+                </a>
             </div>
             <div class="features">
-                <a class="card" href="https://amaroo.com" target="_blank" rel="noopener">
+                <a id="projects/amaroo" class="card" href="https://amaroo.com" target="_blank" rel="noopener">
                     <div class="cover emblem"><img src="assets/covers/amaroo.webp?v=2" width="1120" height="560" alt=""></div>
                     <div class="card-text">
                         <h3>Amaroo <svg><use href="#out"/></svg></h3>
                         <p>A consensus protocol that lets independent blockchains share security.</p>
                     </div>
                 </a>
-                <a class="card" href="https://zarbafian.com/stillwater/" target="_blank" rel="noopener">
+                <a id="projects/stillwater" class="card" href="https://zarbafian.com/stillwater/" target="_blank" rel="noopener">
                     <div class="cover"><img src="assets/covers/stillwater.webp" width="1120" height="560" alt=""></div>
                     <div class="card-text">
                         <h3>Stillwater <svg><use href="#out"/></svg></h3>
                         <p>An illustrated introduction to Vipassanā meditation, with exercises and a private journal.</p>
                     </div>
                 </a>
-                <a class="card" href="https://kovee.cc" target="_blank" rel="noopener">
+                <a id="projects/kovee" class="card" href="https://kovee.cc" target="_blank" rel="noopener">
                     <div class="cover emblem"><img src="assets/covers/kovee.webp?v=2" width="1120" height="560" alt=""></div>
                     <div class="card-text">
                         <h3>Kovee <svg><use href="#out"/></svg></h3>
@@ -127,32 +127,32 @@
             </div>
             <div id="other-projects">
                 <div class="archive">
-                    <a href="https://akson.cc" target="_blank" rel="noopener">
+                    <a id="projects/akson" href="https://akson.cc" target="_blank" rel="noopener">
                         <img src="assets/covers/akson.svg?v=2" alt="" loading="lazy">
                         <div><h3>Akson</h3><p>A local-first gateway for delegating work between agents through signed contracts.</p></div>
                         <svg><use href="#out"/></svg>
                     </a>
-                    <a href="https://byom.cc" target="_blank" rel="noopener">
+                    <a id="projects/byom" href="https://byom.cc" target="_blank" rel="noopener">
                         <img src="assets/covers/byom.svg?v=2" alt="" loading="lazy">
                         <div><h3>Byom</h3><p>A protocol and governance kernel for societies of humans and agents.</p></div>
                         <svg><use href="#out"/></svg>
                     </a>
-                    <a href="https://vaein-online.github.io/cylor/" target="_blank" rel="noopener">
+                    <a id="projects/cylor" href="https://vaein-online.github.io/cylor/" target="_blank" rel="noopener">
                         <img src="assets/covers/cylor.svg?v=2" alt="" loading="lazy">
                         <div><h3>Cylor</h3><p>A hash-based signature system built on XMSS, with a reference implementation in Lean 4.</p></div>
                         <svg><use href="#out"/></svg>
                     </a>
-                    <a href="https://github.com/zarbafian/lyra" target="_blank" rel="noopener">
+                    <a id="projects/lyra" href="https://github.com/zarbafian/lyra" target="_blank" rel="noopener">
                         <img src="assets/covers/lyra.svg?v=2" alt="" loading="lazy">
                         <div><h3>Lyra</h3><p>Experiments evaluating how blockchains can resist transaction reordering.</p></div>
                         <svg><use href="#out"/></svg>
                     </a>
-                    <a href="https://github.com/zarbafian/gossip-boys" target="_blank" rel="noopener">
+                    <a id="projects/gossip-boys" href="https://github.com/zarbafian/gossip-boys" target="_blank" rel="noopener">
                         <img src="assets/covers/gossip-boys.svg?v=2" alt="" loading="lazy">
                         <div><h3>Gossip Boys</h3><p>A simulator for studying gossip protocols and peer sampling.</p></div>
                         <svg><use href="#out"/></svg>
                     </a>
-                    <a href="https://github.com/zarbafian/gossip" target="_blank" rel="noopener">
+                    <a id="projects/gossip" href="https://github.com/zarbafian/gossip" target="_blank" rel="noopener">
                         <img src="assets/covers/gossip.svg?v=2" alt="" loading="lazy">
                         <div><h3>gossip</h3><p>A Rust library for spreading data across a network using gossip.</p></div>
                         <svg><use href="#out"/></svg>
@@ -167,25 +167,25 @@
         <section class="wrap block" id="publications" aria-labelledby="pub-title">
             <div class="heading">
                 <h2 id="pub-title">Publications</h2>
-                <button class="more js" aria-expanded="false" aria-controls="other-papers">
+                <a class="more js" href="#publications/all" aria-expanded="false" aria-controls="other-papers">
                     <span>View all papers</span><span>Show fewer</span><svg><use href="#arrow"/></svg>
-                </button>
+                </a>
             </div>
-            <article class="paper">
+            <article class="paper" id="publications/isotaxis">
                 <div class="meta"><time>2027</time><span title="34th Annual Network and Distributed System Security Symposium (NDSS), 2027.">NDSS</span></div>
                 <div>
                     <h3><a href="https://eprint.iacr.org/2026/2645" target="_blank" rel="noopener">Isotaxis: Optimal Asynchronous Byzantine Consensus with Ordering Linearizability<svg><use href="#out"/></svg></a></h3>
                     <p>V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian, X. Zhang</p>
                 </div>
             </article>
-            <article class="paper">
+            <article class="paper" id="publications/accountable-agreement">
                 <div class="meta"><time>2026</time><span title="2026 IEEE Symposium on Security and Privacy (SP), 2026.">IEEE S&amp;P</span></div>
                 <div>
                     <h3><a href="https://doi.ieeecomputersociety.org/10.1109/SP63933.2026.00029" target="_blank" rel="noopener">Scalable Accountable Byzantine Agreement and Beyond<svg><use href="#out"/></svg></a></h3>
                     <p>P. Civit, D. Collins, V. Gramoli, R. Guerraoui, J. Komatovic, M. Vidigueira, P. Zarbafian</p>
                 </div>
             </article>
-            <article class="paper">
+            <article class="paper" id="publications/thesis">
                 <div class="meta"><time>2024</time><span title="PhD Thesis, The University of Sydney, 2024.">PhD thesis</span></div>
                 <div>
                     <h3><a href="https://ses.library.usyd.edu.au/handle/2123/33557" target="_blank" rel="noopener">Optimising Order-Fairness in Blockchains using Ordering Linearizability<svg><use href="#out"/></svg></a></h3>
@@ -193,42 +193,42 @@
                 </div>
             </article>
             <div id="other-papers">
-                <article class="paper">
+                <article class="paper" id="publications/fair-separability">
                     <div class="meta"><time>2024</time><span title="29th European Symposium on Research in Computer Security (ESORICS), 2024.">ESORICS</span></div>
                     <div>
                         <h3><a href="https://doi.org/10.1007/978-3-031-70903-6_13" target="_blank" rel="noopener">Resilience to Chain-Quality Attacks in Fair Separability<svg><use href="#out"/></svg></a></h3>
                         <p>V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian</p>
                     </div>
                 </article>
-                <article class="paper">
+                <article class="paper" id="publications/fair-ordering">
                     <div class="meta"><time>2024</time><span title="54th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN), 2024.">DSN</span></div>
                     <div>
                         <h3><a href="https://doi.ieeecomputersociety.org/10.1109/DSN58291.2024.00045" target="_blank" rel="noopener">Optimal and Fair Ordering of Financial Transactions<svg><use href="#out"/></svg></a></h3>
                         <p>V. Gramoli, Z. Lu, Q. Tang, P. Zarbafian</p>
                     </div>
                 </article>
-                <article class="paper">
+                <article class="paper" id="publications/aion">
                     <div class="meta"><time>2023</time><span title="28th European Symposium on Research in Computer Security (ESORICS), 2023.">ESORICS</span></div>
                     <div>
                         <h3><a href="https://doi.org/10.1007/978-3-031-51482-1_17" target="_blank" rel="noopener">Aion: Secure Transaction Ordering using TEEs<svg><use href="#out"/></svg></a></h3>
                         <p>P. Zarbafian, V. Gramoli</p>
                     </div>
                 </article>
-                <article class="paper">
+                <article class="paper" id="publications/lyra">
                     <div class="meta"><time>2023</time><span title="37th IEEE International Parallel &amp; Distributed Processing Symposium (IPDPS), 2023.">IPDPS</span></div>
                     <div>
                         <h3><a href="https://doi.ieeecomputersociety.org/10.1109/IPDPS54959.2023.00097" target="_blank" rel="noopener">Lyra: Fast and Scalable Resilience to Reordering Attacks in Blockchains<svg><use href="#out"/></svg></a></h3>
                         <p>P. Zarbafian, V. Gramoli</p>
                     </div>
                 </article>
-                <article class="paper">
+                <article class="paper" id="publications/ordered-broadcast">
                     <div class="meta"><time>2021</time><span title="35th International Symposium on Distributed Computing (DISC), 2021.">DISC</span></div>
                     <div>
                         <h3><a href="https://doi.org/10.4230/LIPIcs.DISC.2021.63" target="_blank" rel="noopener">BA: Ordered Reliable Broadcast and Fast Ordered Byzantine Consensus for Cryptocurrency<svg><use href="#out"/></svg></a></h3>
                         <p>P. Zarbafian, V. Gramoli · <a href="https://youtu.be/DYN1jifeWGY">Watch video</a></p>
                     </div>
                 </article>
-                <article class="paper">
+                <article class="paper" id="publications/soa">
                     <div class="meta"><time>2007</time><span title="IEEE International Conference on Services Computing (SCC), 2007.">SCC</span></div>
                     <div>
                         <h3><a href="https://www.researchgate.net/publication/4264138_Migrating_the_IT_environment_of_a_governmental_institution_to_a_SOA" target="_blank" rel="noopener">Migrating the IT environment of a governmental institution to a SOA<svg><use href="#out"/></svg></a></h3>
@@ -242,8 +242,8 @@
             <div class="heading">
                 <h2 id="photo-title">Photography</h2>
                 <div class="series js" role="group" aria-label="Photo series">
-                    <button type="button" aria-pressed="true" aria-controls="series-2013">2013</button>
-                    <button type="button" aria-pressed="false" aria-controls="series-2015">2015</button>
+                    <a href="#photography/2013" aria-controls="series-2013" aria-current="true">2013</a>
+                    <a href="#photography/2015" aria-controls="series-2015">2015</a>
                 </div>
             </div>
             <div class="photos" id="series-2013" aria-label="2013 photographs" role="group">
@@ -295,42 +295,42 @@
             </div>
             <details id="resume">
                 <summary>Résumé <svg><use href="#plus"/></svg></summary>
-                <div class="job">
+                <div class="job" id="resume/amaroo">
                     <span>Dec 2023 – Present</span>
                     <div><h3>Protocol Engineer</h3><p>Amaroo</p></div>
                     <span>Sydney, Australia</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/sydney">
                     <span>Mar 2021 – Feb 2025</span>
                     <div><h3>PhD Candidate</h3><p>University of Sydney</p></div>
                     <span>Sydney, Australia</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/global-jet">
                     <span>Aug 2017 – Feb 2021</span>
                     <div><h3>Principal Software Engineer</h3><p>Global Jet Luxembourg</p></div>
                     <span>Hespérange, Luxembourg</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/chambre-des-deputes">
                     <span>Jan 2017 – Apr 2017</span>
                     <div><h3>Senior Developer (Freelance)</h3><p>Chambre des Députés</p></div>
                     <span>Luxembourg</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/q-leap">
                     <span>Oct 2015 – Jan 2017</span>
                     <div><h3>Solutions Architect</h3><p>Q-Leap</p></div>
                     <span>Luxembourg</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/hamlet">
                     <span>Jan 2015 – Oct 2015</span>
                     <div><h3>Senior Consultant</h3><p>Hamlet Consulting Luxembourg · SIX Payment Services</p></div>
                     <span>Leudelange, Luxembourg</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/iris">
                     <span>May 2010 – Jun 2014</span>
                     <div><h3>Software Test Engineer</h3><p>I.R.I.S. Product and Technologies</p></div>
                     <span>Windhof, Luxembourg</span>
                 </div>
-                <div class="job">
+                <div class="job" id="resume/list">
                     <span>Nov 2005 – Aug 2009</span>
                     <div><h3>Researcher</h3><p>Luxembourg Institute of Science and Technology (LIST)</p></div>
                     <span>Belvaux, Luxembourg</span>

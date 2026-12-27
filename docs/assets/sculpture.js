@@ -143,6 +143,7 @@
     const figure = uniform('figure');
 
     const names = ['Torus knot', 'Wave field', 'Harmonic sphere'];
+    const slugs = names.map(name => name.toLowerCase().replaceAll(' ', '-'));
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const play = stage.querySelector('[data-play]');
     let index = 0, clock = 0, x = 0, y = 0;
@@ -192,13 +193,24 @@
         draw();
     }
 
+    function readSculpture() {
+        const [section, name] = location.hash.split('/');
+        if (section && section !== '#home') return;
+        const next = Math.max(0, slugs.indexOf(name));
+        if (index === next) return;
+        index = next;
+        x = y = clock = 0;
+        stage.querySelector('[data-number]').textContent = '0' + (index + 1);
+        stage.querySelector('[data-name]').textContent = names[index];
+        draw();
+    }
+    window.addEventListener('hashchange', readSculpture);
+    readSculpture();
     for (const button of stage.querySelectorAll('[data-step]')) {
         button.addEventListener('click', () => {
-            index = (index + Number(button.dataset.step) + names.length) % names.length;
-            x = y = clock = 0;
-            stage.querySelector('[data-number]').textContent = '0' + (index + 1);
-            stage.querySelector('[data-name]').textContent = names[index];
-            draw();
+            const next = (index + Number(button.dataset.step) + names.length) % names.length;
+            history.pushState(null, '', '#home/' + slugs[next]);
+            readSculpture();
         });
     }
     play.addEventListener('click', () => {

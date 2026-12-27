@@ -37,13 +37,25 @@
         cycle.setAttribute('aria-label', cycle.title);
     }
 
-    cycle.addEventListener('click', () => {
-        index = (index + 1) % masks.length;
+    function readMask() {
+        const [section, name] = location.hash.split('/');
+        if (section && section !== '#about') return;
+        const next = Math.max(0, masks.findIndex(mask => mask.name.toLowerCase() === name));
+        if (index === next) return;
+        index = next;
         const path = 'photos/portraits/' + masks[index].file;
         portrait.poster = path + '.webp';
         portrait.src = path + '.mp4';
         updateMaskLabel();
         syncPlayback();
+    }
+
+    window.addEventListener('hashchange', readMask);
+    readMask();
+    cycle.addEventListener('click', () => {
+        const next = masks[(index + 1) % masks.length];
+        history.pushState(null, '', '#about/' + next.name.toLowerCase());
+        readMask();
     });
 
     toggle.addEventListener('click', () => {
