@@ -303,7 +303,7 @@ h3 { font-size: 21px; line-height: 1.35; font-weight: 510; letter-spacing: -.025
     padding-block: 24px;
     border-top: 1px solid var(--line);
 }
-.archive img { width: 20%; border-radius: 12px; }
+.archive img { flex: none; width: 20%; aspect-ratio: 1; border-radius: 12px; }
 .archive h3 { font-size: 20px; }
 .archive p, .job p { margin-top: 4px; }
 .archive svg { color: var(--dim); margin-left: auto; }
@@ -531,6 +531,7 @@ dialog::backdrop { background: #020309c9; backdrop-filter: blur(9px); }
         border-radius: 0;
     }
     #projects:has(.more[aria-expanded=true]) .cover img { aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+    #projects:has(.more[aria-expanded=true]) .emblem img { padding-block: 7%; background: #020208; }
     #projects:has(.more[aria-expanded=true]) .card-text { padding: 0; }
     #projects:has(.more[aria-expanded=true]) .card h3 { font-size: 18px; }
     #projects:has(.more[aria-expanded=true]) .card p { font-size: 14px; margin: 4px 28px 0 0; }

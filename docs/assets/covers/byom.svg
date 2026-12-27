@@ -1,34 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Byom • A mandate narrows with each delegation</title>
   <defs>
     <radialGradient id="halo">
-      <stop stop-color="#9b8afa" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#9b8afa" stop-opacity="0"/>
+      <stop stop-color="#5e3418"/>
+      <stop offset="1" stop-color="#1f140b" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="thread" gradientTransform="rotate(50 .5 .5)">
-      <stop stop-color="#fff"/>
-      <stop offset=".45" stop-color="#9b8afa"/>
-      <stop offset="1" stop-color="#9b8afa" stop-opacity=".2"/>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff2b7"/>
+      <stop offset=".14" stop-color="#de882c"/>
+      <stop offset=".47" stop-color="#642e09"/>
+      <stop offset=".8" stop-color="#a55316"/>
+      <stop offset="1" stop-color="#ffd276"/>
     </linearGradient>
-    <path id="curve" d="M60 12 101 84H19Z"/>
+    <linearGradient id="glint" x2=".85" y2=".55">
+      <stop stop-color="#fff5d5" stop-opacity=".7"/>
+      <stop offset=".24" stop-color="#fff5d5" stop-opacity=".02"/>
+      <stop offset=".65" stop-color="#ffdc88" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#ffe7a4" stop-opacity=".47"/>
+      <stop offset="1" stop-color="#f8ca7b" stop-opacity="0"/>
+    </linearGradient>
+    <g id="bars">
+      <rect x="21" y="27" width="78" height="13" rx="6.5"/>
+      <rect x="21" y="53.5" width="54" height="13" rx="6.5" opacity=".86"/>
+      <rect x="21" y="80" width="33" height="13" rx="6.5" opacity=".72"/>
+    </g>
+    <filter id="bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
   </defs>
-  <path fill="#080910" d="M0 0h120v120H0z"/>
-  <circle cx="60" cy="60" r="60" fill="url(#halo)"/>
-  <g fill="none" stroke="url(#thread)" stroke-width=".9">
-    <use href="#curve" transform="rotate(0 60 60)"/>
-    <use href="#curve" transform="rotate(7.5 60 60)"/>
-    <use href="#curve" transform="rotate(15 60 60)"/>
-    <use href="#curve" transform="rotate(22.5 60 60)"/>
-    <use href="#curve" transform="rotate(30 60 60)"/>
-    <use href="#curve" transform="rotate(37.5 60 60)"/>
-    <use href="#curve" transform="rotate(45 60 60)"/>
-    <use href="#curve" transform="rotate(52.5 60 60)"/>
-    <use href="#curve" transform="rotate(60 60 60)"/>
-    <use href="#curve" transform="rotate(67.5 60 60)"/>
-    <use href="#curve" transform="rotate(75 60 60)"/>
-    <use href="#curve" transform="rotate(82.5 60 60)"/>
-    <use href="#curve" transform="rotate(90 60 60)"/>
-    <use href="#curve" transform="rotate(97.5 60 60)"/>
-    <use href="#curve" transform="rotate(105 60 60)"/>
-    <use href="#curve" transform="rotate(112.5 60 60)"/>
-  </g>
+  <path fill="#090808" d="M0 0h120v120H0z"/>
+  <circle cx="47" cy="55" r="65" fill="url(#halo)"/>
+  <use href="#bars" fill="#ffb342" filter="url(#bloom)" opacity=".5"/>
+  <use href="#bars" fill="url(#gold)" stroke="#ffcf75" stroke-width="1.2"/>
+  <path stroke="#ffe38f" fill="none" opacity=".7" d="M22 36Q58 25 98 36M22 31Q58 42 98 31M22 62Q48 53 74 62M22 58Q48 67 74 58M22 89Q37 79 53 89M22 84Q37 94 53 84"/>
+  <use href="#bars" fill="url(#glint)"/>
 </svg>

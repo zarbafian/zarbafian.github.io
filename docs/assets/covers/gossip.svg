@@ -1,32 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>gossip • One update propagates to more peers each round</title>
   <defs>
-    <radialGradient id="halo">
-      <stop stop-color="#c3b6ff" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#c3b6ff" stop-opacity="0"/>
+    <radialGradient id="signal" cx=".19" cy=".5" r=".79">
+      <stop stop-color="#8172ff"/>
+      <stop offset=".21" stop-color="#241c4d"/>
+      <stop offset="1" stop-color="#090813"/>
     </radialGradient>
-    <linearGradient id="thread" gradientTransform="rotate(50 .5 .5)">
-      <stop stop-color="#fff"/>
-      <stop offset=".45" stop-color="#c3b6ff"/>
-      <stop offset="1" stop-color="#c3b6ff" stop-opacity=".2"/>
+    <linearGradient id="beam">
+      <stop stop-color="#fbfaff"/>
+      <stop offset="1" stop-color="#9c78ff"/>
     </linearGradient>
-    <path id="curve" d="M16 60C16 0 104 120 104 60S16 120 16 60"/>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <g id="branch">
+      <path fill="none" stroke="url(#beam)" stroke-width="2"
+            d="M18 60C32 60 31 36 45 36C59 36 59 24 73 24S87 13 101 13M45 36C59 36 59 48 73 48S87 42 101 42M73 24C87 24 87 29 101 29M73 48C87 48 87 54 101 54"/>
+      <circle cx="45" cy="36" r="4.5" fill="#edeaff"/>
+      <g fill="#d8caff">
+        <circle cx="73" cy="24" r="3.6"/>
+        <circle cx="73" cy="48" r="3.6"/>
+      </g>
+      <g fill="#ba9cff">
+        <circle cx="101" cy="13" r="2.8"/>
+        <circle cx="101" cy="29" r="2.8"/>
+        <circle cx="101" cy="42" r="2.8"/>
+        <circle cx="101" cy="54" r="2.8"/>
+      </g>
+    </g>
+    <g id="rounds">
+      <use href="#branch"/>
+      <use href="#branch" transform="translate(0 120) scale(1 -1)"/>
+    </g>
   </defs>
-  <path fill="#080910" d="M0 0h120v120H0z"/>
-  <circle cx="60" cy="60" r="60" fill="url(#halo)"/>
-  <g fill="none" stroke="url(#thread)" stroke-width=".9">
-    <use href="#curve" transform="rotate(0 60 60)"/>
-    <use href="#curve" transform="rotate(12.857 60 60)"/>
-    <use href="#curve" transform="rotate(25.714 60 60)"/>
-    <use href="#curve" transform="rotate(38.571 60 60)"/>
-    <use href="#curve" transform="rotate(51.428 60 60)"/>
-    <use href="#curve" transform="rotate(64.285 60 60)"/>
-    <use href="#curve" transform="rotate(77.142 60 60)"/>
-    <use href="#curve" transform="rotate(89.999 60 60)"/>
-    <use href="#curve" transform="rotate(102.856 60 60)"/>
-    <use href="#curve" transform="rotate(115.713 60 60)"/>
-    <use href="#curve" transform="rotate(128.57 60 60)"/>
-    <use href="#curve" transform="rotate(141.427 60 60)"/>
-    <use href="#curve" transform="rotate(154.284 60 60)"/>
-    <use href="#curve" transform="rotate(167.141 60 60)"/>
-  </g>
+  <path fill="url(#signal)" d="M0 0h120v120H0z"/>
+  <use href="#rounds" filter="url(#glow)" opacity=".8"/>
+  <use href="#rounds"/>
+  <circle cx="18" cy="60" r="6" fill="#fff"/>
 </svg>

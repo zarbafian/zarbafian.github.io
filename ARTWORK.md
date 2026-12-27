@@ -1,8 +1,23 @@
 # Portfolio artwork
 
-The three featured covers use the built-in image generation tool. The original prompts are below. The site serves 1120 × 560 WebP versions of the results. Run `./deploy.sh` to copy these and the other static files to `docs/`.
+The three featured covers were made with the built-in image generation tool. The site serves 1120 × 560 WebP versions. Keep the main subject inside the center square so it also fits the compact project list on phones. Run `./deploy.sh` to copy the static files to `docs/`.
 
-The other projects use SVG line drawings. The particle sculptures are rendered by `assets/sculpture.js` using WebGL 2. The first frame of the knot also serves as the static fallback in `assets/knot.webp`.
+## Project icons
+
+The smaller illustrations in `assets/covers/` use a 120 × 120 SVG viewBox and no external dependencies.
+
+| File | Design |
+| --- | --- |
+| `akson.svg` | Two connected agents in amber and teal, based on the [Akson icon](https://akson.cc/favicon.svg). |
+| `byom.svg` | Three diminishing gold bars follow the [Byom icon](https://byom.cc/favicon.svg) and show the scope of a mandate narrowing. |
+| `cylor.svg` | The split lettering and engraved lines from the [Cylor header](https://vaein-online.github.io/cylor/) are redrawn for a square. The edges are illustrative. |
+| `lyra.svg` | Four transaction paths cross and return to their original order, a reference to [Lyra’s ordering experiments](https://github.com/zarbafian/lyra). |
+| `gossip-boys.svg` | Active peers send messages toward waiting peers, as in the [Gossip Boys simulator](https://github.com/zarbafian/gossip-boys). |
+| `gossip.svg` | A single update reaches successive groups of peers, illustrating the [gossip library](https://github.com/zarbafian/gossip). |
+
+## Homepage sculpture
+
+The particle sculptures are rendered by `assets/sculpture.js` using WebGL 2. The first frame of the knot also serves as the static fallback in `assets/knot.webp`.
 
 ## Portraits
 
@@ -23,8 +38,10 @@ The animations show different parts of the original photograph over time. The ma
 
 `assets/covers/amaroo.webp`
 
-Use case: stylized-concept. Asset type: very wide landscape 2:1, full bleed fine art 3D render, cover for a blockchain protocol.
-Black void with soft indigo mist and thin atmospheric traces of light. Centred, a stunning sculptural precisely aligned exploded stack of THREE thick floating metallic smoked-glass square plates with soft chamfered corners in isometric view, hovering one above the other with gaps, seen from slightly above, horizontal composition. Glass refracts radiant icy periwinkle and violet-blue light, especially along beveled edges. Surface of upper plate is dark clear glass, tiny silver engraved dot matrix and a few sparkling star-like connection points, a thin lattice of signal lines can be seen through the material. Tastefully sparse, tactile, extremely high quality, optically detailed macro design render. A few fine blue-white paths of light extend horizontally from the glowing middle layer out to both sides through black. Centered object occupies about half width and 75% of height. Very deep midnight dark negative space around the sculpture, especially above. Elegant, restrained. No lettering, no text, no symbols, no logos, no watermark, no UI, no borders.
+The first input was the symbol from [Amaroo’s header](https://amaroo.com/). I used the five paths of the `lockup-symbol` SVG. The second was the previous cover at `900bd30:assets/covers/amaroo.webp`.
+
+> Use case: style-transfer. Create a very wide 2:1 full-bleed portfolio cover. Image 1 is the exact Amaroo logo geometry to render. Image 2 provides only the lighting, glass, dark atmospheric backdrop and delicate horizontal light threads. Replace every square plate with the single emblem from image 1.
+> Use all five separate tapered calligraphic strokes precisely as drawn, including the asymmetric rising left sweep, descending right sweep with an open apex, two shorter inner sweeps and long bottom arc. Keep their negative spaces, pointed ends and orientation intact. Straight-on, floating, with real sculptural depth. Shape each stroke from thick optical indigo crystal, with polished curved bevels, luminous icy periwinkle edges, translucent smoky interiors, fine silver-blue reflections, a few tiny sparkling nodes. A restrained, high-end studio macro render. Faint midnight blue mist, sparse hairline signals flowing horizontally behind it into deep black sides. Center the entire emblem at about 43% of the canvas width and 69% of its height, with clear top and bottom margins to survive a square center crop. No base, no plate, no surrounding shape, no text, no border, no watermark.
 
 ## Stillwater
 
@@ -36,5 +53,7 @@ Use case: illustration-story. Asset type: atmospheric fine art painting for a me
 
 `assets/covers/kovee.webp`
 
-Use case: stylized-concept. Asset type: very wide landscape 2:1 fine art 3D render, full bleed.
-A pair of interlocking sculptural toroidal rings, obliquely leaning together like a chain link, suspended in a black velvet void. Each thick, gracefully twisting ribbed ring is constructed from hundreds of hairline-thin strands of copper and gold wire around the circumference with bright glowing orange highlights, gaps between strands and transparent amber glass. A few dispersing sparks and loose orbital strands trail to the edges. They define a simple striking silhouette. Like a long exposure of flowing molten copper light. Deep blacks, warm orange and pale gold specular reflections and a delicate orange haze. Center the object and leave dark negative space on all sides. The luminous pair occupies 60% of width and 75% of height. Breathtaking, sophisticated, minimalist, precision-crafted tech editorial art, studio macro, dramatic cinematic contrast. No typography, no icons, no text, no borders, no watermark.
+The first input was the symbol from [Kovee’s header](https://kovee.cc/). I used the three paths inside the `.wordmark` SVG. The second was the previous cover at `900bd30:assets/covers/kovee.webp`.
+
+> Use case: style-transfer. Create a very wide 2:1 full-bleed portfolio cover. Image 1 is the precise Kovee symbol to render. Image 2 provides the material, lighting and background only. Replace the interlocking rings with the three distinct strokes of image 1.
+> Match the first image exactly in silhouette and proportions. One smooth shallow downward dip at the top, one perfectly straight horizontal beam at the center, one upward hump at the bottom. All three end in rounded tips aligned at the left and right. Keep the two narrow gaps clear at the center. Straight-on and symmetrical. Each stroke is a thick rounded bundle of exceptionally fine copper-gold filaments twisting around transparent amber glass. Preserve the luminous orange and pale-gold highlights, specular glints, fine wire detail, and tiny orbital sparks trailing to the edges of the black velvet void from image 2. A restrained, luxurious sculptural studio render. Warm copper top, paler gold center and lower strand. The entire emblem should occupy about 40% of the frame width and 72% of its height with generous black negative space, centered for a square crop. No rings, no crossing or touching, no text, no border, no watermark.
